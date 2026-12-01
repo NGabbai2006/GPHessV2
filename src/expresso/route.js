@@ -1,5 +1,4 @@
-const REGEX_USERNAME = /^.{4,16}$/;
-const REGEX_PASSWORD = /^((?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[\W]).{8,64})$/;
+
 
 app.post('/api/inscription', (req, res) => {
     if (!REGEX_USERNAME.test(req.body.username)) return res.json({ "message": "Username invalide" });

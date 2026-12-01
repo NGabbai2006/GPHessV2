@@ -1,12 +1,8 @@
-//const { inscription } = require('./routes/inscription');
-//const { verifToken } = require('./middleware');
-const { test } = require('./routes/atest')
-const { veriftoken } = require('./routes/veriftoken');
+const test = require('./routes/atest');
+const { Router } = require('express');
 
-const loadApis = (app) => {
-    app = test(app);
-    app = veriftoken(app);
-    return app;
-}
+const router = Router();
 
-module.exports = { loadApis };
+router.use('/test');
+
+module.exports = router;

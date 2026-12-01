@@ -12,7 +12,7 @@ app.listen(PORT, () => {
 });
 
 // Port Série
-require('./src/serialport/serialport')("COM10", bdd);
+//require('./src/serialport/serialport')("COM10", bdd);
 
 // WebSocket
 wss.on("connection", (ws) => {

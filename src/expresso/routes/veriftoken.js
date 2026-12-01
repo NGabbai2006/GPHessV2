@@ -1,10 +1,11 @@
-const { verifToken } = require('../middleware');
+const { Router } = require('express');
+const verifierToken = Router();
+const {verifToken} = require('../middleware');
+require('dotenv').config();
 
-const veriftoken = (app) => {
-    app.post('/api/veriftoken', verifToken, (req, res) => {
-        return res.json({ valide: true });
-    });
-    return app;
-};
+verifierToken.post('/veriftoken', verifToken, (req, res) => {
+    console.log("zzz");
+    return res.json({ "valide": true });
+});
 
-module.exports = { veriftoken };
+module.exports = verifierToken;

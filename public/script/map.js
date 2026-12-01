@@ -32,6 +32,16 @@ const points = [
 	[5054.1421, 160.0467],
 	[5056.4056, 157.8373]
 ];
+app.get('/api/loadCoords', verifToken, (req, res) => {
+    bdd.query("SELECT date, coordonnee FROM gps", (result, err) => {
+        if (err) return res.json({ "erreur": err});
+
+        for (let i = 0; i < result.length; i++) {
+            res.send(result[i]);
+        }
+        return res.json({ "date": result.data, "coordonnee": result.coordonee });
+    })
+})
 
 fetch("/api/loadCoords", {
         method: 'GET',
@@ -47,7 +57,9 @@ fetch("/api/loadCoords", {
 for (var i = 0; i < points.length; i++) {
 	points[i][0] /= 100;
 	points[i][1] /= 100;
-	const marker = new Marker([points[i][0], points[i][1]]).addTo(map);
+	const marker = new Marker([points[i][0], points[i][1]]).addTo(map).setContent("Point " + (i + 1));
+	const popup = new Popup().setContent("Point " + (i + 1));
+	marker.bindPopup(popup);
 }
 
 for (var i = 0; i < points.length - 1; i++) {

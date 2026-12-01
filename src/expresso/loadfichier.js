@@ -1,3 +1,6 @@
+const { Router } = require('express');
+const loadfichiers = Router();
+
 const loadFichiers = (app) => {
     // HTML
     app.get('/',                        (req, res) => { res.sendFile("index.html",          { root: "./public/html" }); });
@@ -19,6 +22,7 @@ const loadFichiers = (app) => {
 
     // Leaflet
     app.get('/leaflet/leaflet.css',     (req, res) => { res.sendFile("leaflet.css",         { root: "./public/leaflet" }); });
+    app.get('/leaflet/leaflet.js',     (req, res) => { res.sendFile("leaflet.js",         { root: "./public/leaflet" }); });
 
     return app;
 }

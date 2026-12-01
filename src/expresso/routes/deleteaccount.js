@@ -1,6 +1,6 @@
 const { Router } = require('express');
 const deleteaccount = Router();
-
+const {bdd} = require('../bdd');
 const {verifToken} = require('../middleware');
 
 deleteaccount.post('/deleteaccount', verifToken, (req, res) => {

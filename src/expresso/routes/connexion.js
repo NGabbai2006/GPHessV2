@@ -2,10 +2,10 @@ const { Router } = require('express');
 const connexion = Router();
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcrypt');
-const bdd = require('../bdd');
+const {bdd} = require('../bdd');
 require('dotenv').config();
 
-connexion.post('/api/connexion', (req, res) => {
+connexion.post('/connexion', (req, res) => {
     bdd.query("SELECT * FROM users WHERE login = ?;", [req.body.username], (err, results) => {
         if (err) return res.status(500).json({ erreur: err.message });
         if (results.length == 0) return res.status(401).json({ erreur: "Utilisateur introuvable"});

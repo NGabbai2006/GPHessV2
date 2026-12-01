@@ -1,17 +1,17 @@
-function verifToken() {
+async function verifToken() {
     try {
-        fetch("/api/veriftoken", {
+        await fetch("/api/veriftoken", {
             method: "POST",
             headers: { "Content-Type": "application/json" }
         }).then(function (res) {
             return res.json();
         }).then(function(data) {
-            if (!data.valide) {
+            if (!data.valide) { // modifier pour mettre un code
                 fetch("/api/deconnexion", {
                     method: "POST",
-                    headers: { "Content-Type": "application/json" }
+                    headers: { "Con²pe": "application/json" }
                 })
-                return;
+                return window.location.replace("/connexion")
             } 
         }).catch(function (err) {
             console.error(err);

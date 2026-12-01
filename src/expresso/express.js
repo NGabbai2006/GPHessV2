@@ -22,14 +22,19 @@ const deleteaccount = require('./routes/deleteaccount');
 const inscription = require('./routes/inscription');
 const loadcoords = require('./routes/loadcoords');
 const verifierToken = require('./routes/veriftoken');
-app.get("/api/test", test);
-app.post("/api/changepassword", changepassword);
-app.post("/api/changeuser", changeuser);
-app.post("/apI/connexion", connexion);
-app.post("/api/deconnexion", deconnexion);
-app.post("/api/deleteaccount", deleteaccount);
-app.post("/api/inscription", inscription);
-app.get("/api/loadcoords", loadcoords);
-app.post("/api/veriftoken", verifierToken);
+
+
+app.post("/api", test);
+
+
+
+app.use("/api", changepassword);
+app.use("/api", changeuser);
+app.use("/api", connexion);
+app.use("/api", deconnexion);
+app.use("/api", deleteaccount);
+app.use("/api", inscription);
+app.use("/api", loadcoords);
+app.use("/api", verifierToken);
 
 module.exports = app;

@@ -1,11 +1,11 @@
 const { Router } = require('express');
 const inscription = Router();
-const bdd = require('../bdd');
-require('dotenv').config();
+const {bdd} = require('../bdd');
+const bcrypt = require('bcrypt');
 const REGEX_USERNAME = /^.{4,16}$/;
 const REGEX_PASSWORD = /^((?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[\W]).{8,64})$/;
 
-inscription.post('/api/inscription', (req, res) => {
+inscription.post('/inscription', (req, res) => {
     if (!REGEX_USERNAME.test(req.body.username)) return res.json({ "message": "Username invalide" });
     if (!REGEX_PASSWORD.test(req.body.password)) return res.json({ "message": "Mot de passe invalide" });
 

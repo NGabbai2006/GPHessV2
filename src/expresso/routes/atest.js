@@ -1,9 +1,9 @@
 const { Router } = require('express');
 const test = Router();
 
-test.get('/test', (req, res) => {
-    console.log("test");
-    res.send("test");
+test.use('/test', (req, res) => {
+    console.log(req.body);
+    return res.send("test");
 });
 
 module.exports = test;

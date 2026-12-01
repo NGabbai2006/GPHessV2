@@ -42,15 +42,17 @@ fetch("/api/loadcoords", {
         //'{ timestamp: "2026-11-24T09:27:04.000Z", coordonnee: "50.225107N,1.60396E" }'
 		console.log(data.coordonnee);
 		console.log(data.erreur);
+		var i=1;
 		data.erreur.forEach(donnee => {
-			console.log(donnee.coordonnee)
 			const lat = donnee.coordonnee.split(',')[0].slice(0, -1);
 			const lon = donnee.coordonnee.split(',')[1].slice(0, -1);
-			const date = new Date();
-			console.log("date: " + date);
+			const date = new Date(donnee.timestamp).toLocaleString("fr-FR", { timeZone: "UTC" });
+			console.log("date: " + donnee.timestamp);
 			const marker = new Marker([lat, lon]).setPopupContent("Popup 1").addTo(map);
-			const popup = new Popup([lat, lon]).setContent(`Point ${i + 1}`);
+			const popup = new Popup([lat, lon]).setContent(`<b>Point ${i}</b><br />Coordoonées : [${lat}, ${lon}]<br />Date : ${date}`);
 			marker.bindPopup(popup);
+
+			i++;
 		})
 		
 	}
@@ -66,12 +68,12 @@ fetch("/api/loadcoords", {
 //	marker.bindPopup(popup);
 //}
 
-for (var i = 0; i < points.length - 1; i++) {
-	const polyline = new Polyline([
-		[points[i][0], points[i][1]],
-		[points[i+1][0], points[i+1][1]]
-	]).addTo(map);
-}
+//for (var i = 0; i < points.length - 1; i++) {
+//	const polyline = new Polyline([
+//		[points[i][0], points[i][1]],
+//		[points[i+1][0], points[i+1][1]]
+//	]).addTo(map);
+//}
 
 function onMapClick(e) {
 	new Popup()

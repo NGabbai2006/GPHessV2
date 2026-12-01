@@ -10,8 +10,9 @@ app.use(cookieParser());
 app.use(express.json());
 
 const { loadFichiers } = require('./loadfichier');
-const { loadApis } = require('./loadapis');
 app = loadFichiers(app);
-app = loadApis(app);
+
+const test = require('./routes/atest'); 
+app.use('/test', test);
 
 module.exports = app;

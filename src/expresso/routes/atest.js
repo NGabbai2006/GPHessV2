@@ -1,8 +1,8 @@
-const test = (app) => {
-    app.get("/test", () => {   
-        console.log("test");
-    });
-    return app;
-}
+const { Router } = require('express');
+const test = Router();
 
-module.exports = { test };
+test.get('/test', () => {
+    console.log("test");
+});
+
+module.exports = test;
